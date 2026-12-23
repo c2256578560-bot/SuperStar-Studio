@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=SuperStarStudioCommunity
 AppName=SuperStar Studio
-AppVersion=1.4.0
+AppVersion=1.4.1
 AppVerName=SuperStar Studio 社区版
 DefaultDirName={localappdata}\Programs\SuperStar Studio Community
 DefaultGroupName=SuperStar Studio 社区版
@@ -15,7 +15,7 @@ MinVersion=10.0.19041
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\..\release
-OutputBaseFilename=SuperStar-Studio-1.4.0-win-x64
+OutputBaseFilename=SuperStar-Studio-1.4.1-win-x64
 Compression=lzma2/fast
 WizardStyle=modern
 SetupIconFile=..\..\orbit.ico

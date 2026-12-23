@@ -33,6 +33,18 @@ class BuildProjects{
      using(var src=item.Open())using(var dst=entry.Open()){
       if(item.FullName!="home.html"){src.CopyTo(dst);continue;}
       var html=new StreamReader(src).ReadToEnd();
+      int firstAuto=html.IndexOf("function autoPage(){",StringComparison.Ordinal);
+      int afterAuto=html.IndexOf("let scans=",firstAuto,StringComparison.Ordinal);
+      html=html.Substring(0,firstAuto)+File.ReadAllText("AutoWeLearn.js")+"\n"+html.Substring(afterAuto);
+      html=html.Replace("'plus','queue','ycc','brain'","'plus','queue','auto','ycc','brain'")
+       .Replace("on?'已启用':'已内置'","on?'已启用':k==='auto'?'按需安装':'已内置'")
+       .Replace("if(view==='market')renderMarket();else go(id)","if(k==='auto')go('we');else if(view==='market')renderMarket();else go(id)")
+       .Replace("!['star','auto'].includes(pref[i])","pref[i]!=='star'")
+       .Replace("const key=repoAdapters.get(repo.toLowerCase());","if(repo.toLowerCase()==='jhl337/auto_welearn')return '<button class=\"primary\" onclick=\"activateAdapter(\\'auto\\')\">Auto_WeLearn · 版本与启动</button>';const key=repoAdapters.get(repo.toLowerCase());")
+       .Replace("if(kind==='desktop'&&id==='we'&&chosen.we==='auto')return desktopEvent(v);","")
+       .Replace("if(id==='market')renderMarket();","if(id==='we'&&!demo&&chosen.we==='auto')awOpen();if(id==='market')renderMarket();")
+       .Replace("querySelectorAll('.plug').length!==7","querySelectorAll('.plug').length!==8")
+       .Replace("if(id==='catalog'){receiveCatalog","if(id==='projects'&&(kind==='autowe'||kind==='autobytes')){awEvent(kind,v);return}\n if(id==='catalog'){receiveCatalog");
       html=html.Replace("function discoverPage(){",File.ReadAllText("Projects.js")+"\n"+File.ReadAllText("Desk.js")+"\nfunction discoverPage(){")
        .Replace("main.innerHTML=id==='we'","main.innerHTML=id==='desk'?deskPage():id==='we'")
        .Replace("if(id==='market')renderMarket();","if(id==='desk'){drawDesk();pm('list')}if(id==='market')renderMarket();")

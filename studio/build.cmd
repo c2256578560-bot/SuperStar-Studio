@@ -4,7 +4,7 @@ pushd "%~dp0"
 if not exist projects mkdir projects
 set "CSC=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 "%CSC%" /nologo /codepage:65001 /target:library ModelStore.cs || goto failed
-"%CSC%" /nologo /codepage:65001 /target:library /out:ProjectHost.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:Microsoft.CSharp.dll ProjectFiles.cs ProjectHost.cs Runtime.cs ProjectRunner.cs Desk.cs || goto failed
+"%CSC%" /nologo /codepage:65001 /target:library /out:ProjectHost.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:Microsoft.CSharp.dll ProjectFiles.cs ProjectHost.cs Runtime.cs ProjectRunner.cs Desk.cs AutoWeLearn.cs || goto failed
 copy /Y studio_desk.py projects\studio_desk.py >nul
 copy /Y studio_console.py projects\studio_console.py >nul
 copy /Y studio-schema.sql projects\studio-schema.sql >nul

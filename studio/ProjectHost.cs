@@ -121,6 +121,7 @@ public static partial class Projects {
   CancellationTokenSource c=null;
   try{
    if(cmd=="list"){ListAll();return;}
+   if(cmd=="autowe"){AutoCommand(key);return;}
    if(cmd=="stop"&&active.ContainsKey(key)){ControlRun(cmd,key,a);return;}
    if(cmd=="cancel"){if(work.ContainsKey(key))work[key].Cancel();return;}
    if(work.ContainsKey(key))return;
@@ -180,8 +181,10 @@ public static partial class Projects {
    if(hub==null){
     hub=(Form)owner;emit=owner.GetType().GetMethod("Emit");
     hub.FormClosing+=(s,e)=>{
+     if(!e.Cancel&&autoJob!=null&&!AutoRunning()&&active.Count+work.Count==0)autoJob.Cancel();
      if(e.Cancel||active.Count+work.Count==0)return;
      if(MessageBox.Show("关闭会停止正在运行的项目和下载，确定退出？","项目运行中心",MessageBoxButtons.YesNo)!=DialogResult.Yes){e.Cancel=true;return;}
+     if(autoJob!=null&&!AutoRunning())autoJob.Cancel();
      foreach(var job in work.Values.ToArray())job.Cancel();
      foreach(var id in active.Keys.ToArray())try{ControlRun("stop",id,null);}catch{}
     };

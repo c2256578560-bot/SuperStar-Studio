@@ -1,6 +1,6 @@
 # 插件与第三方组件来源
 
-SuperStar Studio 社区版 1.4.0 是独立的 Windows 工作台。原作者保留各自项目的权利，项目链接不代表官方合作或背书。
+SuperStar Studio 社区版 1.4.1 是独立的 Windows 工作台。原作者保留各自项目的权利，项目链接不代表官方合作或背书。
 
 ## 工作台的七个入口
 
@@ -26,7 +26,7 @@ SuperStar Studio 社区版 1.4.0 是独立的 Windows 工作台。原作者保�
 
 - [YCCDSZXH / welearn](https://github.com/YCCDSZXH/welearn) 和 [GDUTMeow / WelearnBrainBurst](https://github.com/GDUTMeow/WelearnBrainBurst) 对应市场中的 WE Learn 适配入口。Studio 使用自己的网页交互和本地模型流程，功能与原仓库有差异。
 - [Avenshy / WELearnToSleep](https://github.com/Avenshy/WELearnToSleep) 已归档，仅列为参考。
-- [jhl337 / Auto_WeLearn](https://github.com/jhl337/Auto_WeLearn) 仅为相关项目。社区版不分发或绑定来源无法核验的本地 Auto_WeLearn.exe。
+- [jhl337 / Auto_WeLearn](https://github.com/jhl337/Auto_WeLearn) 提供独立桌面程序。社区版按需从原作者 GitHub Releases 下载 WeLearn.Helper.exe，不打包第三方 EXE。已核对 [v1.0b](https://github.com/jhl337/Auto_WeLearn/releases/tag/v1.0b)，大小为 32,061,859 字节，SHA-256 为 d35b6d260cc56b3a9ae406311cb8946ffb437caeaff89f4ba05c1e72672cc11b。其他正式版须提供 GitHub 发布文件摘要。
 
 ## 运行与构建组件
 

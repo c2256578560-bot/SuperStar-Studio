@@ -10,7 +10,7 @@ const deskInfo=[
 let deskPick=0;
 const deskState=deskInfo.map(()=>({fields:{},lines:[]}));
 const deskItem=i=>kit.items.find(x=>x.source.toLowerCase()===kit.examples[i][0].toLowerCase());
-function deskPage(){return '<section id="desk"><header><div><small>STUDIO　/　01 — 07</small><h1>项目工作台</h1></div><button onclick="go(\'add\')">项目库与环境　↗</button></header><div class="dg"><div id="dnav"></div><section id="dcenter"></section><aside id="dhelp"></aside></div></section>'}
+function deskPage(){return '<section id="desk"><header><div><small>STUDIO　/　01 — 07</small><h1>项目工作台</h1></div><div class="row"><button class="primary" onclick="activateAdapter(\'auto\')">Auto_WeLearn　↗</button><button onclick="go(\'add\')">项目库与环境　↗</button></div></header><div class="dg"><div id="dnav"></div><section id="dcenter"></section><aside id="dhelp"></aside></div></section>'}
 function deskNav(){
  $('#dnav').innerHTML=deskInfo.map(([title,name],i)=>{
   const p=deskItem(i),s=deskState[i];
