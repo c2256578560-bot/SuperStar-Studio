@@ -1,6 +1,8 @@
 /release/
 /studio/projects/
 /studio/*.exe
+/studio/setup/WeLearn.Helper.exe
+/studio/setup/*.part
 /studio/ModelStore.dll
 /studio/ProjectHost.dll
 __pycache__/

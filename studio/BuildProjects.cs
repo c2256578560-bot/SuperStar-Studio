@@ -37,7 +37,6 @@ class BuildProjects{
       int afterAuto=html.IndexOf("let scans=",firstAuto,StringComparison.Ordinal);
       html=html.Substring(0,firstAuto)+File.ReadAllText("AutoWeLearn.js")+"\n"+html.Substring(afterAuto);
       html=html.Replace("'plus','queue','ycc','brain'","'plus','queue','auto','ycc','brain'")
-       .Replace("on?'已启用':'已内置'","on?'已启用':k==='auto'?'按需安装':'已内置'")
        .Replace("if(view==='market')renderMarket();else go(id)","if(k==='auto')go('we');else if(view==='market')renderMarket();else go(id)")
        .Replace("!['star','auto'].includes(pref[i])","pref[i]!=='star'")
        .Replace("const key=repoAdapters.get(repo.toLowerCase());","if(repo.toLowerCase()==='jhl337/auto_welearn')return '<button class=\"primary\" onclick=\"activateAdapter(\\'auto\\')\">Auto_WeLearn · 版本与启动</button>';const key=repoAdapters.get(repo.toLowerCase());")

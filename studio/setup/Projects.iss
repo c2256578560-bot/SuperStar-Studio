@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=SuperStarStudioCommunity
 AppName=SuperStar Studio
-AppVersion=1.4.1
+AppVersion=1.4.2
 AppVerName=SuperStar Studio 社区版
 DefaultDirName={localappdata}\Programs\SuperStar Studio Community
 DefaultGroupName=SuperStar Studio 社区版
@@ -15,7 +15,7 @@ MinVersion=10.0.19041
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\..\release
-OutputBaseFilename=SuperStar-Studio-1.4.1-win-x64
+OutputBaseFilename=SuperStar-Studio-1.4.2-win-x64
 Compression=lzma2/fast
 WizardStyle=modern
 SetupIconFile=..\..\orbit.ico
@@ -50,6 +50,7 @@ UninstallAppFullTitle=卸载 %1
 ConfirmUninstall=确定卸载 %1 吗？%n本地登录状态、插件数据和模型缓存会保留。
 UninstalledAll=%1 已卸载。
 [Files]
+Source: "WeLearn.Helper.exe"; DestDir: "{app}\plugins\Auto_WeLearn"; Flags: ignoreversion
 Source: "..\..\notices\*"; DestDir: "{app}\notices"; Flags: ignoreversion recursesubdirs
 Source: "..\projects\SuperStar Studio.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\projects\ModelStore.dll"; DestDir: "{app}"; Flags: ignoreversion

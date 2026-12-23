@@ -18,10 +18,18 @@ with sync_playwright() as pw:
     def state(**args):
         page.evaluate('d=>dispatch("autowe",d)',dict(text='ok',**args))
     v=dict(tag='v1.0b',sha='a'*64,size=32061859)
-    assert last()=='check'
-    state(remote=v,busy=False)
-    page.get_by_text('下载并启动',exact=True).click()
+    assert last()=='local'
+    state(local=v,busy=False)
+    assert '下载并启动' not in page.locator('#awstate').inner_text()
+    page.get_by_text('一键启动',exact=True).click()
     assert last()=='run'
+    assert page.evaluate('sent.filter(x=>x[1]==="autowe").map(x=>x[2])')==['local','run']
+    state(local=v,busy=False)
+    page.get_by_text('检查更新',exact=True).click()
+    assert last()=='check'
+    state(local=None,busy=False)
+    page.get_by_text('在线修复并启动',exact=True).click()
+    assert last()=='update'
     state(remote=v,busy=True,received=0)
     page.evaluate('dispatch("autobytes",{received:125,total:250})')
     assert '50%' in page.locator('#awstate').inner_text()
@@ -39,5 +47,5 @@ with sync_playwright() as pw:
     assert page.locator('.plug').count()==8
     assert not errors,errors
     b.close()
-    print('PASS market, first install, progress, cancellation, update and cached launch')
+    print('PASS market, bundled launch without update, repair, progress, cancellation and update')
 

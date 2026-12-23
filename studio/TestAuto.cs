@@ -21,6 +21,18 @@ public static partial class Projects {
   spec.sha=new string('1',64);
   try{LaunchAuto(stub,spec,ct);throw new Exception("tamper launched");}catch(IOException){}
   Console.WriteLine("PASS manifest checks, launch fixture and pre-launch tamper rejection");
+  if(args.Length>1&&args[0]=="--bundle"){
+   string resolved;
+   var bundle=Path.GetFullPath(args[1]);
+   var v=LocalAuto(dir,bundle,out resolved);
+   if(v==null||v.sha!=AutoHash||resolved!=bundle)throw new Exception("bundled file unavailable");
+   File.WriteAllText(Path.Combine(dir,AutoFile),"broken");
+   File.WriteAllText(Path.Combine(dir,"installed.json"),Json().Serialize(v));
+   if(LocalAuto(dir,bundle,out resolved)==null||resolved!=bundle)throw new Exception("no fallback");
+   if(LocalAuto(dir,Path.Combine(dir,AutoFile),out resolved)!=null)throw new Exception("accepted corrupt bundle");
+   File.Delete(Path.Combine(dir,AutoFile));File.Delete(Path.Combine(dir,"installed.json"));Directory.Delete(dir);
+   Console.WriteLine("PASS clean profile, bundled SHA-256, corrupt update fallback and bad bundle rejection");return 0;
+  }
   if(args.Length>0&&args[0]=="--offline"){Directory.Delete(dir);return 0;}
   AutoVersion release;
   release=GetAuto(ct);

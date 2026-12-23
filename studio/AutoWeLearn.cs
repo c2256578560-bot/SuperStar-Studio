@@ -36,7 +36,7 @@ public static partial class Projects {
  static HttpWebRequest AutoRequest(string url){
   ServicePointManager.SecurityProtocol|=SecurityProtocolType.Tls12;
   var r=(HttpWebRequest)WebRequest.Create(url);
-  r.UserAgent="SuperStar-Studio/1.4.1";r.Timeout=url==AutoApi?12000:45000;r.ReadWriteTimeout=45000;
+  r.UserAgent="SuperStar-Studio/1.4.2";r.Timeout=url==AutoApi?12000:45000;r.ReadWriteTimeout=45000;
   r.AllowAutoRedirect=false;
   return r;
  }
@@ -144,6 +144,16 @@ public static partial class Projects {
    throw new IOException("GitHub 重定向次数过多");
  }
  static bool AutoRunning(){return autoProcess!=null&&!autoProcess.HasExited;}
+ static string BundledAuto{get{return Path.Combine(AppDir,"plugins","Auto_WeLearn",AutoFile);}}
+ static AutoVersion LocalAuto(string dir,string bundle,out string path){
+  var installed=ReadAuto(dir);
+  path=Path.Combine(dir,AutoFile);
+  if(AutoMatches(path,installed))return installed;
+  var builtin=KnownAuto();
+  path=bundle;
+  return AutoMatches(path,builtin)?builtin:null;
+ }
+ static AutoVersion autoLocal;
  static Process LaunchAuto(string path,AutoVersion target,CancellationToken ct){
   using(var hold=File.Open(path,FileMode.Open,FileAccess.Read,FileShare.Read)){
    if(!AutoMatches(path,target))throw new IOException("启动前文件校验失败");
@@ -152,40 +162,46 @@ public static partial class Projects {
   }
  }
  static void AutoState(string text,bool busy,AutoVersion remote=null,long received=-1){
-  Notify("autowe",new{text,busy,running=AutoRunning(),local=ReadAuto(AutoRoot),remote,received});
+  Notify("autowe",new{text,busy,running=AutoRunning(),local=autoLocal,remote,received});
  }
  static async void AutoCommand(string action){
   if(action=="cancel"){if(autoJob!=null)autoJob.Cancel();return;}
   if(action=="source"){Process.Start(new ProcessStartInfo("https://github.com/jhl337/Auto_WeLearn/releases"){UseShellExecute=true});return;}
-  if(autoJob!=null||!(action=="check"||action=="run"||action=="update"))return;
+  if(autoJob!=null||!(action=="local"||action=="check"||action=="run"||action=="update"))return;
   var job=autoJob=new CancellationTokenSource();var ct=job.Token;
   AutoVersion remote=null;
   try{
    if(AutoRunning()){AutoState("程序正在运行，请在独立窗口中操作",false);return;}
-   var dir=AutoRoot;var path=Path.Combine(dir,AutoFile);var local=ReadAuto(dir);
-   if(local==null||action!="run"){
+   var dir=AutoRoot;string path=null;
+   var local=autoLocal=await Task.Run(()=>LocalAuto(dir,BundledAuto,out path));
+   ct.ThrowIfCancellationRequested();
+   if(action=="local"){
+    AutoState(local==null?"内置文件缺失或校验失败，请在线修复":"已就绪 · SHA-256 校验通过",false);return;
+   }
+   if(action=="check"||action=="update"){
     AutoState("正在检查 GitHub 正式发行版",true);
     try{remote=await Task.Run(()=>GetAuto(ct));}
     catch(WebException){
      ct.ThrowIfCancellationRequested();
-     if(action=="update"||local!=null)throw;
+     if(action=="check"||local!=null)throw;
      remote=KnownAuto();
-     if(action=="check"){AutoState("版本查询暂不可用，可安装已知校验版本 v1.0b",false,remote);return;}
     }
     ct.ThrowIfCancellationRequested();
    }
    if(action=="check"){
-    bool ok=local!=null&&await Task.Run(()=>AutoMatches(path,local));
-    AutoState(local==null?"首次启动将下载并校验":!ok?"本地校验失败，点击启动将修复":local.sha==remote.sha?"已是最新版本 · 校验通过":"发现新版本，可更新后启动",false,remote);
+    AutoState(local==null?"内置文件校验失败，请在线修复":local.sha==remote.sha?"已是最新版本 · 校验通过":"发现新版本，可更新后启动",false,remote);
     return;
    }
    Directory.CreateDirectory(dir);
    using(var guard=new FileStream(Path.Combine(dir,"install.lock"),FileMode.OpenOrCreate,FileAccess.Write,FileShare.None)){
-    var target=action=="update"?remote:local??remote;
+    var target=action=="update"?remote:local;
+    if(target==null)throw new IOException("没有通过校验的本地文件，请选择在线修复");
     AutoState("正在核对文件大小和 SHA-256",true,target);
-    if(!await Task.Run(()=>AutoMatches(path,target))){
+    if(action=="update"&&(local==null||local.sha!=target.sha)){
+     path=Path.Combine(dir,AutoFile);
      AutoState("连接 GitHub 下载服务",true,target,0);
      await Task.Run(()=>FetchAuto(dir,target,n=>Notify("autobytes",new{received=n,total=target.size}),ct));
+     autoLocal=target;
     }
     ct.ThrowIfCancellationRequested();
     autoProcess=LaunchAuto(path,target,ct);
