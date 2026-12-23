@@ -1,0 +1,23 @@
+
+#projectPanel{border-top:1px solid #91a4cd30;padding:18px 0 8px;min-width:0}
+#projectPanel .hint,.projcard,.projrow{overflow-wrap:anywhere;white-space:normal;word-break:break-word}
+#projectPanel .hint{line-height:1.65;margin:9px 0}
+.projcard{margin:9px 0;border:1px solid #93b1f425;border-radius:13px;background:#101a30;padding:12px}
+.projcard summary{cursor:pointer;color:#ecf2ff;font-size:14px;font-weight:600}
+.projcard[open]{border-color:#5f87c995}
+.projcard small,.projrow b{color:#85e3d2;font-size:13px}
+.projcard select,.projcard input{width:100%;margin:5px 0;min-width:0}
+.projrow{margin:6px 0 12px;line-height:1.6}
+.projbuttons{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.missing{color:#f8ca83;font-size:13px}
+#jobs .projrow{padding:10px;background:#101932;border-radius:10px}
+#jobs:empty{display:none}
+#projectPanel details{max-width:100%}
+#projectPanel .checking{white-space:normal}
+dialog:not(.review){max-height:82vh;overflow:auto;overflow-wrap:anywhere}
+#projectPanel .projcard .hint{font-size:12px}
+.session{margin:10px 0;padding:12px;background:#080e1f;border-radius:12px;border:1px solid #324765;font-size:13px}
+.session pre{color:#c5e7eb;font:12px/1.6 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:260px;user-select:text}
+.session .pair input{min-width:0;flex:1}
+.session b{color:#8eebcd}
+

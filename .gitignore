@@ -1,0 +1,13 @@
+/release/
+/studio/projects/
+/studio/*.exe
+/studio/ModelStore.dll
+/studio/ProjectHost.dll
+__pycache__/
+*.pyc
+*.log
+.env
+cookies*
+*.user
+.vs/
+
